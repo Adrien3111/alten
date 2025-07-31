@@ -1,0 +1,92 @@
+form {
+  max-width: 400px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #333;
+  }
+
+  input[type="email"],
+  textarea {
+    width: 100%;
+    padding: 0.7rem;
+    margin-bottom: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border 0.2s;
+    background: #fafbfc;
+    resize: vertical;
+  }
+
+  input[type="email"]:focus,
+  textarea:focus {
+    border-color: #1976d2;
+    outline: none;
+    background: #fff;
+  }
+
+  button[type="submit"] {
+    background: #1976d2;
+    color: #fff;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+  }
+
+  button[type="submit"]:disabled {
+    background: #b0b0b0;
+    cursor: not-allowed;
+  }
+
+  .ng-invalid.ng-touched:not(form) {
+    border-color: #e53935;
+    background: #fff6f6;
+  }
+
+  div[style*="color:red"] {
+    margin-bottom: 0.5rem;
+    font-size: 0.95em;
+  }
+}
+
+div[style*="color:green"] {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-weight: 600;
+  color: #388e3c !important;
+}
+
+.toast-success {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  background: #388e3c;
+  color: #fff;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  font-weight: 600;
+  z-index: 1000;
+  cursor: pointer;
+  animation: fadeInOut 3s forwards;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateY(-20px);}
+  10% { opacity: 1; transform: translateY(0);}
+  90% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-20px);}
+}

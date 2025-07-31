@@ -1,0 +1,22 @@
+# .gitignore
+
+# Java
+/target/
+/*.iml
+/.idea/
+/*.log
+
+# Maven
+.mvn/
+!**/src/main/**/application.properties
+!**/src/main/**/application.yml
+
+# Node/Angular
+node_modules/
+dist/
+.angular/
+.env
+
+# OS
+.DS_Store
+Thumbs.db

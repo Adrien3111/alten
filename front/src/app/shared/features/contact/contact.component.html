@@ -1,0 +1,40 @@
+<form #contactForm="ngForm" (ngSubmit)="onSubmit(contactForm)" novalidate>
+  <div>
+    <label>Email :</label>
+    <input
+      type="email"
+      name="email"
+      [(ngModel)]="email"
+      required
+      #emailInput="ngModel"
+    />
+    @if (mailError) {
+      <div style="color:red; font-size: 0.75rem;">{{ mailError }}</div>
+    }
+  </div>
+  <div>
+    <label>Message :</label>
+    <textarea
+      name="message"
+      [(ngModel)]="message"
+      required
+      maxlength="300"
+      #messageInput="ngModel"
+    ></textarea>
+    <div>{{ message.length || 0 }}/300</div>
+    @if (messageInput.invalid && messageInput.touched) {
+      <div style="color:red; font-size: 0.75rem;">
+        Le message est requis et doit faire moins de 300 caractères.
+      </div>
+    }
+    @if (messageError) {
+      <div style="color:red; font-size: 0.75rem;">{{ messageError }}</div>
+    }
+  </div>
+  <button type="submit" [disabled]="contactForm.invalid">Envoyer</button>
+</form>
+@if (sent) {  
+  <div class="toast-success" (click)="sent = false">
+    Demande de contact envoyée avec succès.
+  </div>
+}

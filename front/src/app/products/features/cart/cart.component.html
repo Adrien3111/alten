@@ -1,0 +1,23 @@
+<h2 class="cart-title">Mon panier</h2>
+<div *ngIf="cartService.getItems().length; else emptyCart" class="cart-list">
+  <div *ngFor="let item of cartService.getItems()" class="cart-item">
+    <!-- <img *ngIf="item.image" [src]="'assets/' + item.image" alt="{{item.name}}" class="cart-img"> -->
+    <div class="cart-details">
+      <div class="cart-name">{{item.name}}</div>
+      <div class="cart-price">{{item.price | currency:'EUR'}}</div>
+      <div class="cart-qty">
+        Quantité : <span>{{item.quantity}}</span>
+      </div>
+    </div>
+    <button class="cart-remove" (click)="removeFromCart(item.id)">
+      <i class="pi pi-trash"></i> Supprimer
+    </button>
+  </div>
+  <div class="cart-total">
+    Total :
+    <b>{{ getTotal() | currency:'EUR' }}</b>
+  </div>
+</div>
+<ng-template #emptyCart>
+  <div class="cart-empty">Votre panier est vide.</div>
+</ng-template>
